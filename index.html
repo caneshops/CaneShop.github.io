@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cane Shop - Mockup</title>
+  <!-- Google Font (isteğe bağlı) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f16;
+      --card:#0f1720;
+      --muted:#9aa3b2;
+      --accent1: #6a5cff;
+      --accent2: #22d3ee;
+      --pill-bg: rgba(255,255,255,0.03);
+      --glass: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #03040a 0%, #071024 100%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .app{
+      width: 420px;
+      max-width: 96vw;
+    }
+
+    header.top{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    /* Crown + logo */
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .crown-wrap{
+      width:56px;
+      height:56px;
+      background: linear-gradient(135deg,var(--accent1), var(--accent2));
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 6px 18px rgba(41,32,88,0.45), inset 0 -6px 12px rgba(255,255,255,0.03);
+      transform: rotate(-20deg); /* yana yatmış efekt */
+    }
+    .crown-wrap svg{ width: 34px; height:34px; transform: rotate(12deg); } /* küçük kontr-rotasyon */
+    .brand {
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .brand h1{
+      margin:0;
+      font-size:20px;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .brand p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Search & category pills */
+    .search{
+      margin:18px 0;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .search input{
+      flex:1;
+      background:var(--card);
+      border: none;
+      padding:12px 14px;
+      border-radius:12px;
+      color: #eaf4ff;
+      box-shadow: var(--glass);
+      font-size:14px;
+    }
+
+    .pills{
+      display:flex;
+      gap:10px;
+      margin:12px 0 18px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      background:var(--pill-bg);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .pill.active{
+      background: linear-gradient(90deg, rgba(106,92,255,0.12), rgba(34,211,238,0.06));
+      color: #eaf4ff;
+      box-shadow: 0 6px 18px rgba(106,92,255,0.06);
+    }
+
+    /* cards */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--radius);
+      padding:14px;
+      margin-bottom:14px;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .card .icon{
+      width:56px;
+      height:56px;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg,var(--accent1), var(--accent2));
+      flex-shrink:0;
+    }
+    .card h3{
+      margin:0;
+      font-size:16px;
+    }
+    .card p.desc{
+      margin:6px 0 0;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .card .meta{
+      margin-left:auto;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      align-items:flex-end;
+    }
+    .price{
+      font-weight:700;
+      font-size:16px;
+      background: linear-gradient(90deg, #fff, #d6e9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .btn{
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#071024;
+    }
+    .muted-tag{
+      font-size:12px;
+      color:var(--muted);
+      background:transparent;
+      padding:6px 8px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* bottom info block */
+    .info{
+      margin-top:16px;
+      font-size:13px;
+      color:var(--muted);
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .info strong{ color:#fff; font-weight:600; }
+
+    /* responsive smaller */
+    @media (max-width:420px){
+      .app{ padding:0 8px; width:100% }
+      .crown-wrap{ width:48px; height:48px }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="main" aria-label="Cane Shop arayüz örneği">
+    <header class="top" role="banner">
+      <div class="logo" aria-hidden="false">
+        <div class="crown-wrap" title="Cane Shop">
+          <!-- Kral tacı SVG (yana yatmış olması CSS transform ile sağlandı) -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 7l4 4 4-6 4 6 4-4v11H3V7z" fill="white" opacity="0.98"/>
+            <circle cx="6" cy="7" r="0.9" fill="#ffd166"/>
+            <circle cx="12" cy="5" r="0.9" fill="#ffd166"/>
+            <circle cx="18" cy="7" r="0.9" fill="#ffd166"/>
+          </svg>
+        </div>
+
+        <div class="brand">
+          <h1>Cane Shop</h1>
+          <p>Sanal dünyanın her şeyi burada.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="search" role="search">
+      <input type="search" placeholder="Ürün ara (örn: proxy, api, bot)" aria-label="Ürün ara">
+      <div class="muted-tag">Panel</div>
+    </div>
+
+    <div class="pills" role="navigation" aria-label="Kategoriler">
+      <div class="pill">Hepsi</div>
+      <div class="pill">Yazılım</div>
+      <div class="pill">Sanal Number</div>
+      <div class="pill">Token</div>
+      <div class="pill active">Nitro</div>
+      <div class="pill">Ürün Teslim Aşaması</div>
+    </div>
+
+    <!-- İlanlar -->
+    <!-- Nitro - İlan 1 -->
+    <article class="card" data-category="Nitro" aria-labelledby="n1-title">
+      <div class="icon" aria-hidden="true">💠</div>
+      <div>
+        <h3 id="n1-title">3 Aylık Discord Nitro</h3>
+        <p class="desc">Aldığınız gün Nitro başlayacaktır. Aynı günde teslimat.</p>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted)">Kategori: <strong>Nitro</strong></div>
+      </div>
+      <div class="meta">
+        <div class="price">₺99</div>
+        <button class="btn" onclick="openDetails('3 Aylık Discord Nitro')">Detay</button>
+      </div>
+    </article>
+
+    <!-- Sanal Number - İlan 2 -->
+    <article class="card" data-category="Sanal Number" aria-labelledby="n2-title">
+      <div class="icon" aria-hidden="true">📱</div>
+      <div>
+        <h3 id="n2-title">Sanal Num</h3>
+        <p class="desc">Hızlı teslimat ve geçici kullanım için uygundur.</p>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted)">Kategori: <strong>Sanal Number</strong></div>
+      </div>
+      <div class="meta">
+        <div class="price">+90 → 350₺</div>
+        <button class="btn" onclick="openDetails('Sanal Num')">Detay</button>
+      </div>
+    </article>
+
+    <!-- Yazılım - İlan 3 -->
+    <article class="card" data-category="Yazılım" aria-labelledby="n3-title">
+      <div class="icon" aria-hidden="true">💻</div>
+      <div>
+        <h3 id="n3-title">GaleryStealler</h3>
+        <p class="desc">Size özel yazılımdır.</p>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted)">Kategori: <strong>Yazılım</strong></div>
+      </div>
+      <div class="meta">
+        <div class="price">₺70</div>
+        <button class="btn" onclick="openDetails('GaleryStealler')">Detay</button>
+      </div>
+    </article>
+
+    <!-- Token kategori - stok yok bildirimi -->
+    <div class="card" aria-hidden="false" style="align-items:center;">
+      <div style="display:flex;flex-direction:row;gap:12px;align-items:center;">
+        <div class="icon" aria-hidden="true">🔐</div>
+        <div>
+          <h3>Token</h3>
+          <p class="desc">Token stokumuz kalmamıştır.</p>
+        </div>
+      </div>
+      <div style="margin-left:auto" class="muted-tag">Stok: Yok</div>
+    </div>
+
+    <!-- Genel stok uyarısı -->
+    <div class="info" role="note">
+      <p><strong>Tüm kategorilere:</strong> Bu şu anlık stoklarımızdır — güncellenecektir.</p>
+      <p style="margin-top:8px"><strong>Ürün Teslim Aşaması:</strong> Yakında online ödeme gelecektir. Şu anki alımlar için Instagram'dan yazmanız yeterli: <strong>@Cannkoseeii</strong></p>
+      <p style="margin-top:8px">İşletme Numaramız: <strong>+90 536 971 28 79</strong></p>
+    </div>
+  </div>
+
+  <script>
+    // Basit detay açma fonksiyonu (şu an demo)
+    function openDetails(title){
+      alert(title + "\\nDetay sayfası demo (gerçek yönlendirme ekleyebilirsiniz).");
+    }
+
+    // (Opsiyonel) Kategori butonlarına tıklayınca filtreleme yapılabilir:
+    document.querySelectorAll('.pill').forEach(p => {
+      p.addEventListener('click', (e) => {
+        document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+
+        const cat = p.textContent.trim();
+        const cards = document.querySelectorAll('.card[data-category]');
+        if(cat === 'Hepsi'){
+          cards.forEach(c => c.style.display = '');
+        } else {
+          cards.forEach(c => {
+            c.style.display = (c.getAttribute('data-category') === cat) ? '' : 'none';
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
